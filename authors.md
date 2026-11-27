@@ -91,9 +91,9 @@ If any reviewers do not update the review in light of a substantial misunderstan
 
 **Q: Can I include links or images?** Your response must be text-only, and no external links are allowed. The paper will be desk-rejected if this is violated.
 
-**Q: What if I respond to a reviewer’s concerns with a clarification and they don’t acknowledge it?** The reviewers are volunteers, and do not always respond. If they don’t, you can now [flag this in the review issue report](#step2.2).
+**Q: What if I respond to a reviewer’s concerns with a clarification and they don’t acknowledge it?** If they don’t acknowledge your response, you can now [flag this in the review issue report](#step2.2).
 
-**Q: Is it a good idea to press reviewers to raise their scores if I believe my response addressed their concerns? If they don’t, is that grounds for a confidential comment to the AC?** You can ask politely to change the evaluation if your response addressed the reviewer’s concern, but pressing them is probably not a good idea. Also, the reviewer may simply not be convinced by your arguments, and hence no, it’s not automatically grounds for flagging the issue to the AC.
+**Q: Is it a good idea to press reviewers to raise their scores if I believe my response addressed their concerns? If they don’t, is that grounds for a confidential comment to the AC?** This is outside the scope of the formal author-response, and is not allowed.
 
 **Q: How can I leave a confidential comment for the AC?** If it is about a review issue, please [flag this in the review issue report](#step2.2). This is what the AC guidelines specify as something they should check. Otherwise you can use the forum functionality on openreview: simply leave a comment on the review and select the intended chair(s) (not authors) as the intended audience. 
 
