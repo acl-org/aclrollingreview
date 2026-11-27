@@ -71,7 +71,7 @@ In many cases authors withdraw papers after they receive meta-reviews; this is c
 
 ## Author response {#step2.1}
 
-**Time of author response.** Once the main reviews are available you will have an opportunity to submit an author response by adding an 'Official Comment' to the reviews. This is not mandatory. This section describes the purpose of author response, it is up to you to decide whether it is beneficial in your case. The exact timing varies by cycle and is listed on [the dates and venues page](https://aclrollingreview.org/dates). 
+**Time of author response.** Once the main reviews are available you will have an opportunity to submit an author response by using the "Author Response" button. This is not mandatory. This section describes the purpose of author response, it is up to you to decide whether it is beneficial in your case. The exact timing varies by cycle and is listed on [the dates and venues page](https://aclrollingreview.org/dates). 
 
 **Goals of author response**. The purpose of author response at ARR is different from that at conferences. At a conference, an author’s response is directly tied to an accept/reject decision, and therefore the authors often try to argue with the reviewers to accept their paper. On the other hand, ARR is only a reviewing platform and its reviewer do not have a direct say in the decision-making. Moreover, while conferences are a stateless system, in ARR, an author can always resubmit their paper in the next cycle after improving the paper and can request for the same or a different set of reviewers.
 
