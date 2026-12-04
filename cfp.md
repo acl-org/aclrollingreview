@@ -92,7 +92,7 @@ Short paper submissions must describe original and unpublished work. Please note
 Short papers may consist of:
 
 * up to four (4) pages of content
-* unlimited extra space after the conclusion for limitations (required, see below) and optional section on ethical considerations (we recommend it to be titled 'Ethical c`onsiderations')
+* unlimited extra space after the conclusion for limitations (required, see below) and optional section on ethical considerations (we recommend it to be titled 'Ethical considerations')
 * plus unlimited pages of references
 
 Submissions that exceed the length requirements, or are missing a limitations section, will be desk rejected.
@@ -103,7 +103,7 @@ All submitted papers are expected to describe original, completed and unpublishe
 
 > `Anonymous (2026). Paper title. Under review.`
 
-Variations on the citation format are acceptable as long as anonymity is preserved.  Papers violating the above originality requirements may be desk rejected.
+Variations on the above citation format are acceptable as long as anonymity is preserved.  Papers violating the above originality requirements may be desk rejected.
 
 ### Instructions for Two-Way Anonymized Review {#anonymity}
 
