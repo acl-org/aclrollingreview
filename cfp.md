@@ -29,7 +29,6 @@ All topics in Computational Linguistics / Natural Language Processing are welcom
 * Interpretability and Analysis of Models for NLP
 * Language Diversity and NLP for Low-resourced Languages
 * Language Modeling
-* LLM Agents for NLP
 * Linguistic Theories, Cognitive Modeling, and Psycholinguistics
 * Machine Learning for NLP
 * Machine Translation
@@ -47,6 +46,8 @@ All topics in Computational Linguistics / Natural Language Processing are welcom
 * Summarization
 * Syntax: Tagging, Chunking and Parsing
 * Theme tracks (proposed by participating publication venues and specific to those venues)
+
+Please note that the separate 'LLM Agents for NLP' area has been removed. This does not constitute a change in policy, but rather a clarification of an ambiguity that has previously led to misunderstandings. We expect that papers on LLM agents will naturally fit within the other areas, with the added benefit of encouraging authors to be more explicit about the specific area of NLP that their agentic system addresses.
 
 For more information about how to choose the right area, see [this page](https://aclrollingreview.org/areas).
 
