@@ -43,6 +43,7 @@ The upcoming publication venues participating in ARR are listed below. If you re
 | [EACL 2027](https://2027.eacl.org/) | August 3, 2026 | October 11, 2026 |
 | [NAACL 2027](https://2027.naacl.org/) | October 12, 2026 | December 23, 2026 |
 | [COLING 2027](https://2027.coling-iccl.org/) | October 12, 2026 | December 23, 2026 |
+| [UniJudge @ ACM TRUST 2027](https://acmtrustunijudge.github.io/) | October 12, 2026 | January 8, 2027 |
 | ACL 2027 | January, 2027 |  |
 {: .participating-venues-table}
 
