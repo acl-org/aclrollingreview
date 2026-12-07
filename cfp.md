@@ -5,7 +5,7 @@ permalink: /cfp
 highlighter: none
 ---
 
-{% include admonition.html type="warning" title="Important changes!" body="ACL has adopted sustainable reviewing policy, which will apply from October 2026. Submissions will now be capped to reviewer capacity. Submissions will only be guaranteed review if they bring a qualified service contributor, who can serve for 2 submissions max, and is responsible for finding qualified replacements in case of any emergencies. The contributor must submit a registration form agreeing to serve, available from the moment of submission and up to 48h after the submission deadline. There are now caps on maximum submissions by a single author (20) and first or joint-first authors (5), and penalties for system abuse including systematic spamming and account manipulation. All authors and service contributors MUST have OpenReview profiles with accurate affiliation history, career status, emails, ORCID and, where applicatble, DBLP and ACL Anthology links. Violations will lead to desk rejection. Read the [full announcement](/sustainable-reviewing-2026)." %}
+{% include admonition.html type="warning" title="Important changes!" body="ACL has adopted sustainable reviewing policy, which will apply from October 2026. Submissions will now be capped to reviewer capacity. Submissions will only be guaranteed review if they bring a qualified service contributor, who must vouch that the submission is ready for consideration for acceptance at a top-tier conference (thereby also playing the role of paper nominator).  The contributor can serve for 2 submissions max, and is responsible for finding qualified replacements in case of any emergencies. The contributor must submit a registration form agreeing to serve, available from the moment of submission and up to 48h after the submission deadline. There are now caps on maximum submissions by a single author (20) and first or joint-first authors (5), and penalties for system abuse including systematic spamming and account manipulation. All authors and service contributors MUST have OpenReview profiles with accurate affiliation history, career status, emails, ORCID and, where applicatble, DBLP and ACL Anthology links. Violations will lead to desk rejection. Read the [full announcement](/sustainable-reviewing-2026)." %}
 
 ACL Rolling Review (ARR) invites the submission of long and short papers on substantial, original, and unpublished research in all aspects of Computational Linguistics and Natural Language Processing. The purpose of ARR is to improve the efficiency, turnaround, and process consistency of ACL reviewing, while keeping the diversity (topical, geographic and otherwise) and iterative improvement through collaborative work with conference program chairs. ARR will use Open Review as its platform (but reviews will not be open in ARR). The reviewing and acceptance of papers for publication will be done in two steps:
 
@@ -29,7 +29,6 @@ All topics in Computational Linguistics / Natural Language Processing are welcom
 * Interpretability and Analysis of Models for NLP
 * Language Diversity and NLP for Low-resourced Languages
 * Language Modeling
-* LLM Agents for NLP
 * Linguistic Theories, Cognitive Modeling, and Psycholinguistics
 * Machine Learning for NLP
 * Machine Translation
@@ -47,6 +46,8 @@ All topics in Computational Linguistics / Natural Language Processing are welcom
 * Summarization
 * Syntax: Tagging, Chunking and Parsing
 * Theme tracks (proposed by participating publication venues and specific to those venues)
+
+Please note that the separate 'LLM Agents for NLP' area has been removed. This does not constitute a change in policy, but rather a clarification of an ambiguity that has previously led to misunderstandings. We expect that papers on LLM agents will naturally fit within the other areas, with the added benefit of encouraging authors to be more explicit about the specific area of NLP that their agentic system addresses.
 
 For more information about how to choose the right area, see [this page](https://aclrollingreview.org/areas).
 
@@ -92,18 +93,18 @@ Short paper submissions must describe original and unpublished work. Please note
 Short papers may consist of:
 
 * up to four (4) pages of content
-* unlimited extra space after the conclusion for limitations (required, see below) and optional section on ethical considerations (we recommend it to be titled 'Ethical c`onsiderations')
+* unlimited extra space after the conclusion for limitations (required, see below) and optional section on ethical considerations (we recommend it to be titled 'Ethical considerations')
 * plus unlimited pages of references
 
 Submissions that exceed the length requirements, or are missing a limitations section, will be desk rejected.
 
 ## Originality requirement and overlap with other work by the same authors. {#originality}
 
-All submitted papers are expected to describe original, completed and unpublished work. See the [publication ethics guidelines](https://www.aclweb.org/adminwiki/index.php/ACL_Policy_on_Publication_Ethics#Text_Re-use) on re-use of text from other publications (no more than 10% total tokens). There can be no overlap in stated contributions. ARR now follows ICML in discouraging [thinly sliced contributions](https://blog.icml.cc/2026/01/08/whats-new-in-icml-2026-peer-review/) as follows: any concurrently submitted papers on a related topic with an overlapping set of authors must cite each other and discuss the differences in the related work section. Anonymized versions of such papers should be uploaded as supplementary material (in the dedicated 'concurrent submissions' field in the submission form). Recommended citation format in the bibliography:
+All submitted papers are expected to describe original, completed and unpublished work. See the [publication ethics guidelines](https://www.aclweb.org/adminwiki/index.php/ACL_Policy_on_Publication_Ethics#Text_Re-use) on re-use of text from other publications (no more than 10% total tokens). There can be no overlap in stated contributions. ARR now follows ICML in discouraging [thinly sliced contributions](https://blog.icml.cc/2026/01/08/whats-new-in-icml-2026-peer-review/) as follows: any concurrently submitted papers on a related topic with an overlapping set of authors must cite each other and discuss the differences in the related work section. Anonymized versions of such papers should be uploaded as supplementary material (in the dedicated 'concurrent submissions' field in the submission form). Example of citation format in the bibliography:
 
 > `Anonymous (2026). Paper title. Under review.`
 
-Papers violating the above originality requirements may be desk rejected.
+Variations on the above citation format are acceptable as long as anonymity is preserved.  Papers violating the above originality requirements may be desk rejected.
 
 ### Instructions for Two-Way Anonymized Review {#anonymity}
 

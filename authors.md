@@ -71,7 +71,7 @@ In many cases authors withdraw papers after they receive meta-reviews; this is c
 
 ## Author response {#step2.1}
 
-**Time of author response.** Once the main reviews are available you will have an opportunity to submit an author response by adding an 'Official Comment' to the reviews. This is not mandatory. This section describes the purpose of author response, it is up to you to decide whether it is beneficial in your case. The exact timing varies by cycle and is listed on [the dates and venues page](https://aclrollingreview.org/dates). 
+**Time of author response.** Once the main reviews are available you will have an opportunity to submit an author response by using the "Author Response" button. This is not mandatory. This section describes the purpose of author response, it is up to you to decide whether it is beneficial in your case. The exact timing varies by cycle and is listed on [the dates and venues page](https://aclrollingreview.org/dates). 
 
 **Goals of author response**. The purpose of author response at ARR is different from that at conferences. At a conference, an author’s response is directly tied to an accept/reject decision, and therefore the authors often try to argue with the reviewers to accept their paper. On the other hand, ARR is only a reviewing platform and its reviewer do not have a direct say in the decision-making. Moreover, while conferences are a stateless system, in ARR, an author can always resubmit their paper in the next cycle after improving the paper and can request for the same or a different set of reviewers.
 
@@ -91,9 +91,9 @@ If any reviewers do not update the review in light of a substantial misunderstan
 
 **Q: Can I include links or images?** Your response must be text-only, and no external links are allowed. The paper will be desk-rejected if this is violated.
 
-**Q: What if I respond to a reviewer’s concerns with a clarification and they don’t acknowledge it?** The reviewers are volunteers, and do not always respond. If they don’t, you can now [flag this in the review issue report](#step2.2).
+**Q: What if I respond to a reviewer’s concerns with a clarification and they don’t acknowledge it?** If they don’t acknowledge your response, you can now [flag this in the review issue report](#step2.2).
 
-**Q: Is it a good idea to press reviewers to raise their scores if I believe my response addressed their concerns? If they don’t, is that grounds for a confidential comment to the AC?** You can ask politely to change the evaluation if your response addressed the reviewer’s concern, but pressing them is probably not a good idea. Also, the reviewer may simply not be convinced by your arguments, and hence no, it’s not automatically grounds for flagging the issue to the AC.
+**Q: Is it a good idea to press reviewers to raise their scores if I believe my response addressed their concerns? If they don’t, is that grounds for a confidential comment to the AC?** This is outside the scope of the formal author-response, and is not allowed.
 
 **Q: How can I leave a confidential comment for the AC?** If it is about a review issue, please [flag this in the review issue report](#step2.2). This is what the AC guidelines specify as something they should check. Otherwise you can use the forum functionality on openreview: simply leave a comment on the review and select the intended chair(s) (not authors) as the intended audience. 
 
