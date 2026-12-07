@@ -171,11 +171,12 @@ The qualification criterion was originally formulated as 'at least 2 publication
 
 See [here](https://aclrollingreview.org/sustainable-reviewing-2026#resubmissions).
 
-## What are the qualifications for students in Masters+PhD programs? {#integrated-degree}
-
-If you are in an integrated Masters+Phd program that has a Masters-level qualifying exam, indicate your status as 'PhD student' after you've passed it, and as 'Masters student' before. If there is no such exam, indicate your status as 'Masters student' in the first two years of your program, and as 'PhD student' afterwards. 
 
 ## Do the papers for reviewer qualifications have to be first-author? {#author-order}
 
 The current qualification criteria do not consider the position in the author list.
 
+## How should I consider this my non-standard degree vs Masters/PhD requirements? {#integrated-degree}
+
+- If you are in an integrated Masters+Phd program that has a Masters-level qualifying exam, indicate your status as 'PhD student' after you've passed it, and as 'Masters student' before. If there is no such exam, indicate your status as 'Masters student' in the first two years of your program, and as 'PhD student' afterwards.
+- If your Bachelor program has a 5+ year workload with a final thesis, we will consider it equivalent to Masters.

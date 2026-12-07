@@ -25,7 +25,7 @@ For each submission, you will also need to **complete the AC checklist**. You wi
 
 ## Checking whether submissions should be desk-rejected {#dr}
 
-AC guidelines for this step are largely the same as for [reviewers](/reviewers.md#dr), with one small change: ACs normally receive the assignments a few days earlier, so that they can start the pre-checking earlier. As the senior members of CL community, your expertise is invaluable in this step, and could save reviewer effort. The more problematic submissions you identify now, the less you will have to chase and meta-review later! 
+AC guidelines for this step are largely the same as for [reviewers](/reviewers.md#dr), with one small change: ACs normally receive the assignments a few days earlier, so that they can start the pre-checking earlier. As the senior members of CL community, your expertise is invaluable in this step, and could save reviewer effort. The more problematic submissions you identify now, the less you will have to chase and meta-review later! The SACs and reviewers can also file the same form. Everyone can participate in the discussion of a suggested desk rejection via the new checklist comment functionality.
 
 ## Checking resubmissions
 
