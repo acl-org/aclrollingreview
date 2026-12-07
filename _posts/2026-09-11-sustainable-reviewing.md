@@ -55,7 +55,7 @@ No, this is only for the 'main' ARR review cycles. Demo and industry tracks are 
 
 ## Do the service contributors have to be in the same track as the submission?
 
-No. E.g. it is possible to have a designated contributor qualified for IR track, even if the submission for which they serve is in another track.
+Yes. In October 2026 this was not the case, but we found that this led to significant imbalance: we had a lot more experts in certain areas than we could use, while maintaining quality of paper-reviewer matching and ability to evaluate whether submissions are in scope of CL venues. Starting from January 2027, the service contributors who are qualified based on publications outside of the 'main' NLP venues will be limited to submissions within the tracks where they have applicable expertise. For example, a reviewer who is qualified on the basis of publications in computer vision venues would be considered qualified for specific tracks (in this case, multimodality and machine learning). They can then serve as a designated contributor if the submission nominating them is in one of those tracks. The appropriate track for a given submission can be determined based on its main contribution with the area keywords (see https://aclrollingreview.org/areas). Papers submitted in clearly inappropriate tracks will be desk rejected. The [qualifications checker](/qualifications.md#checker) will be updated to show which tracks a given contributor is qualified for, based on their publication record. 
 
 ## Do resubmissions still need to bring in a service contributor? {#resubmissions}
 
