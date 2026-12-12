@@ -47,7 +47,7 @@ All topics in Computational Linguistics / Natural Language Processing are welcom
 * Syntax: Tagging, Chunking and Parsing
 * Theme tracks (proposed by participating publication venues and specific to those venues)
 
-Please note that we have removed the separate 'LLM agents for NLP' track due to the high number of out-of-scope submissions it has attracted in recent cycles. Papers relating to LLM agents are still welcome, provided they make a concrete contribution to the computational processing of natural language. We expect that such papers will naturally fit within one or more other tracks, with the added benefit of encouraging authors to be more explicit about the specific area of NLP that their agentic system addresses.
+Please note that we have removed the separate "LLM agents for NLP" track due to the high number of out-of-scope submissions it has attracted in recent cycles. Papers relating to LLM agents are still welcome, provided they make a concrete contribution to the computational processing of natural language. We expect that such papers will naturally fit within one or more other tracks, with the added benefit of encouraging authors to be more explicit about the specific area of NLP that their agentic system addresses.
 
 For more information about how to choose the right area, see [this page](https://aclrollingreview.org/areas).
 
