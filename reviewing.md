@@ -4,7 +4,7 @@ title: "How ARR works"
 permalink: /reviewing
 ---
 
-{% include admonition.html type="warning" title="Legacy page!" body="⚠️ This page is outdated", please refer to the dedicated guidelines for authors, reviewers and chairs %}
+{% include admonition.html type="warning" title="Legacy page!" body="⚠️ This page is outdated, please refer to the dedicated guidelines for authors, reviewers and chairs" %}
 
 ## Peer review process participants
 Peer review for ACL venues is made possible by the efforts of the [ARR Team](/organization) and a large number of volunteers. This page breaks down the different roles within the scientific review process in ARR.
