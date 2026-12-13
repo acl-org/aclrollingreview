@@ -143,13 +143,15 @@ No, you need to be qualified through at least one of these mechanisms.
 
 ## How to apply for manual verification? {#manual-verification}
 
+{% include admonition.html type="warning" title="📅 January 2027 Cycle Cut-Off: December 28, 2026 (AoE)" body="Applications submitted by **December 28, 2026 (AoE)** are guaranteed to be screened in time for you to accept your service contributor role by the **January 6** deadline.<br><br>**Note:** Because requests are processed manually, **we may close the application form earlier** if we receive a high volume of applications. Please submit as soon as possible." %}
+
 Those who do not formally qualify under the above publication criteria, but satisfy the degree requirements and have substantially equivalent experience, may apply with documentation of their expertise and review experience for case-by-case consideration (e.g. with records from other venues where they served). In particular, those who have completed at least a Bachelor degree and have been sufficiently mentored as secondary reviewers in ARR cycles may be accepted as reviewers, even if they do not meet the strict publication thresholds, on a case-by-case basis.
 
 To check eligibility, complete the following self-assessment. A link to the application form will be provided if eligible.
 
 {% include manual_verification_widget.html %}
 
-⚠️ The manual verification process focuses on **reviewing experience**, and does NOT consider publications. If you believe that you should qualify because of publications in unlisted venues, please apply for including that venue as described above.
+⚠️ The manual verification process focuses on **reviewing experience**, and does NOT consider publications. <!--If you believe that you should qualify because of publications in unlisted venues, please apply for including that venue as described above.-->
 
 ⚠️ Important: Reviewing experience from workshops or unlisted venues will not be accepted. Likewise, Demonstration, Industry, SRW, Doctoral Consortium, Student Tracks, etc., are not included. Many workshops and tracks are relevant and high-quality events, but ARR does not have the resources for verifying what kind of review process they may run.
 
