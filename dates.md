@@ -18,7 +18,7 @@ This table lists all the key dates, by which the authors may need to take action
 | May 2026 | May 25 | May 27 | July 2 | July 8-July 14 | July 30 | August 2 |
 | August 2026 | August 3 | August 5 | September 7 | September 14-September 24\* | October 8 | October 11 |
 | October 2026 | October 12 | October 14 | November 16 |  November 24-November 30 | December 17 | December 20 |
-| January 2027 | January 4 | January 6 | February 6 |  February 14-February 20 | March 9 | March 12 |
+| January 2027 | January 4 | January 6 | February 6 |  February 14-February 18 | March 9 | March 12 |
 {: .review-cycle-table}
 
 Note that in addition to submission and author response dates, the following action points are now listed, as non-compliance may result in desk rejection or sanctions:
