@@ -76,14 +76,14 @@ The ARR area chairs must qualify as reviewers, and additionally:
 
 <!--ARR team is currently working on an automated tool to check reviewer qualifications and streamline applications for manual verification. This tool will be announced separately as soon as possible, and linked from the submission form.-->
 
-The ARR automated checker beta is live now! 
+The ARR automated checker for January 2027 is live now! 
 
-To test it, please log in to openreview, open this [page](https://openreview.net/group?id=aclweb.org/ACL/ARR/2026/October/Qualifications), and click on 'check my qualifications'. If you are deemed qualified, you will see a list of publications that confirm your qualifications. If that list is noisy (e.g. because your dblp profile is noisy) - you must de-select the noisy source, and rely on the manually curated publication list in your OR profile, which you certify to be accurate. Misrepresenting reviewer identity or qualifications is subject to publication ethics sanctions.
+To use it, please log in to openreview, open this [page](https://openreview.net/group?id=aclweb.org/ACL/ARR/2027/January/Qualifications), and click on 'check my qualifications'. If you are deemed qualified, you will see a list of publications that confirm your qualifications, and for which tracks you are qualified (see the general list of venues above). If that list is noisy (e.g. because your dblp profile is noisy) - you must de-select the noisy source, and rely on the manually curated publication list in your OR profile, which you certify to be accurate. Misrepresenting reviewer identity or qualifications is subject to publication ethics sanctions. [Your qualification as a service contributor must cover the track of the submission you're supporting.](/_posts/2026-09-11-sustainable-reviewing.md#track-matching)
 
 If you are not qualified according to your publication record and education level, but you have a sufficient service record, see [here](#manual-verification). 
 
 **Q:** The checker finds enough publications, but I'm still not qualified! <br/>
-**A:** Please make sure that your education history is also fully included in your OpenReview profile. At least your highest education degree should be reflected - make sure you have a field listing `B.Sc.`, `M.Sc.`, `Ph.D.` or your other relevant degree. If you have not completed it yet, please add 'student'. E.g. the field for the completed degree should state `Ph.D.`, and for an in-progress degree or degree that was not completed - `Ph.D. student`.
+**A:** Please make sure that your **education history** is also fully included in your OpenReview profile. Make sure you have a field listing `B.Sc.`, `M.Sc.`, `Ph.D.` or your other relevant degree. If you have not completed it yet, please add 'student'. E.g. the field for the completed degree should state `Ph.D.`, and for an in-progress degree or degree that was not completed - `Ph.D. student`.
 
 **Q:** How do I get my papers into my openreview profile? <br/>
 **A:** You can import from a dblp or an orcid profile in your openreview profile, just add the corresponding links and press 'add papers to profile'. Do check that the list is correct and contains only the work you did (co-)author. Misrepresentation of credentials is subject to publication ethics committee sanctions.
@@ -154,6 +154,8 @@ To check eligibility, complete the following self-assessment. A link to the appl
 ⚠️ The manual verification process focuses on **reviewing experience**, and does NOT consider publications. <!--If you believe that you should qualify because of publications in unlisted venues, please apply for including that venue as described above.-->
 
 ⚠️ Important: Reviewing experience from workshops or unlisted venues will not be accepted. Likewise, Demonstration, Industry, SRW, Doctoral Consortium, Student Tracks, etc., are not included. Many workshops and tracks are relevant and high-quality events, but ARR does not have the resources for verifying what kind of review process they may run.
+
+⚠️ New for January 2027 cycle: if your application is fully or partially based on [qualified venues outside of the core NLP venues](#reviewer), you will be considered qualified for the relevant track(s). If you are intending to be a service contributor, this means that the submission you will be supporting has to be in the area for which you are qualified to serve. This follows the new [requirement](/_posts/2026-09-11-sustainable-reviewing.md#track-matching) for reviewers qualified through publications. If you were previously assessed as qualified based on your service records, we will maintain the old all-track qualifications, but new applications will be processed while considering the track restrictions.
 
 <!--Since this process is manual, the applications are not guaranteed to be reviewed quickly, and should be sent as early as possible before the deadline.-->
 
