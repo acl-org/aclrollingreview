@@ -60,8 +60,8 @@ Yes. In October 2026 this was not the case, but we found that this led to signif
 Q: what happens if I have a mix of publications from different venues? <br/>
 A: You need at least 2 qualifying publications in ACL anthology to qualify for all tracks. If you have e.g. 1 ACL submission + 1 or more in a recognized venue from another field, you are considered qualified for that field. If you have only 'external' publications, you are considered qualified for every track in which you have at least 1 qualifying publication. For example, someone with a PhD degree, 1 publication in CVPR and 1 in SIGIR is considered qualified for multimodality and IR tracks. 
 
-Q: This crude measure doesn't cover my case, my non-ACL pubs can show my qualifications for other tracks <br/>
-A: It is indeed a crude measure, which may not do justice to individual cases. Unfortunately, at the current scale of submissions we cannot offer case-by-case consideration.
+Q: Venue X also has work corresponding to other ACL tracks / My non-ACL pubs can show my qualifications for other tracks <br/>
+A: We are aware that many of the venues we recognize also publish work relevant to many ARR tracks, and the crude mapping may not do justice to individual cases. However, more fine-grained distinctions would require case-by-case consideration, which we cannot provide at this scale. For example, it is absolutely true that many interpretability papers are published in ICLR/ICML -- but not everyone publishing in those venues can be assumed to know this area, in addition to general machine learning methodology. The current heuristic is a compromise, which allows us to be more inclusive to other communities for at least their main stated area.
 
 ## Do resubmissions still need to bring in a service contributor? {#resubmissions}
 
