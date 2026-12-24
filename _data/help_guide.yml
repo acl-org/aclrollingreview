@@ -1,0 +1,388 @@
+# Content for the ARR help guide (_includes/help_widget.html, shown on /help).
+#
+# To edit the guide, change the text below; no HTML or JavaScript changes are needed.
+#  - Each topic is one tile on the first screen; each question is one card.
+#  - Topic `icon`: file, edit, message, users, award, monitor or help
+#    (defined in _includes/help_icon.html).
+#  - Question ids must be unique across ALL topics: they are used in links such as
+#    https://aclrollingreview.org/help?q=withdraw
+#  - `answer` accepts inline Markdown (e.g. **bold**, [link](url)).
+#  - `links`: internal pages start with "/" (e.g. /dates); external pages use a full URL.
+#    Leave `links` out when the card only points to the form.
+#  - `form_type` is the number of the request type (see `request_types`). Use `none` to
+#    hide the "I still need help" button (e.g. for harassment reports).
+
+# Freshdesk form. While this is empty, "Still need help?" sends people to the email
+# address of their request type (see `request_types` below), with the request type
+# as the subject. Once the form exists, put its URL here and every button uses it.
+form_url: ""
+
+welcome: >-
+  ARR is run by volunteers from the community. Choose a topic to see answers to common
+  questions. If yours is not there, please write to us, and a member of the ARR team
+  will reply.
+
+# Request types: the options in the "request type" dropdown of the Freshdesk form.
+# `email` is only used while `form_url` is empty.
+# (Routing groups are configured in Freshdesk and are deliberately not listed here.)
+request_types:
+  1:
+    label: Deadlines and submission requirements
+    email: support@aclrollingreview.org
+  2:
+    label: Submission changes
+    email: editors@aclrollingreview.org
+  3:
+    label: Desk rejection
+    email: editors@aclrollingreview.org
+  4:
+    label: Reviewer, AC or SAC tasks
+    email: editors@aclrollingreview.org
+  5:
+    label: Qualification checker
+    email: tech@aclrollingreview.org
+  6:
+    label: Volunteering and manual verification
+    email: support@aclrollingreview.org
+  7:
+    label: Service contributors
+    email: support@aclrollingreview.org
+  8:
+    label: Ethics review
+    email: editors@aclrollingreview.org
+  9:
+    label: Technical problem in OpenReview
+    email: tech@aclrollingreview.org
+  10:
+    label: Other, including policy and commitment
+    email: editors@aclrollingreview.org
+
+# Used by the "Can't find your topic?" / "Not here?" links and the empty search result:
+# the request type to choose in the form, and (while `form_url` is empty) the address to email.
+fallback_form_type: 10
+fallback_email: support@aclrollingreview.org
+
+topics:
+  - id: submitting
+    icon: file
+    title: Submitting a paper
+    summary: Dates, formatting rules and preprints
+    questions:
+      - id: dates
+        question: What are the dates?
+        answer: All dates are on the dates page. The submission deadline is firm.
+        links:
+          - label: Reviewing Schedule
+            url: /dates#reviewing-schedule
+        form_type: 1
+      - id: formatting
+        question: What are the formatting rules?
+        answer: >-
+          Long papers: 8 pages of content. Short papers: 4 pages. Use the official ACL
+          template without changes. Include a section titled "Limitations". References
+          and Limitations do not count toward the page limit.
+        links:
+          - label: Long Papers
+            url: /cfp#long-papers
+          - label: Short Papers
+            url: /cfp#short-papers
+          - label: Limitations (required section)
+            url: /cfp#limitations
+          - label: Paper Submission Process, Criteria and Template
+            url: /cfp#process
+        form_type: 1
+      - id: preprint
+        question: Can I post a preprint?
+        answer: >-
+          Yes. Declare it on the submission form. If you choose "no non-anonymous
+          preprint", you must wait until meta-reviews are released.
+        links:
+          - label: Instructions for Two-Way Anonymized Review
+            url: /cfp#anonymity
+          - label: ACL Policies for Review and Citation
+            url: https://www.aclweb.org/adminwiki/index.php/ACL_Policies_for_Review_and_Citation
+        form_type: 1
+
+  - id: changing
+    icon: edit
+    title: Changing or withdrawing a submission
+    summary: Authors, PDFs, metadata and withdrawal
+    questions:
+      - id: add-author
+        question: Can I add an author after the deadline?
+        answer: No. The author list is final at the submission deadline.
+        links:
+          - label: Authorship
+            url: /cfp#authorship
+        form_type: 2
+      - id: remove-author
+        question: Can I remove an author after the deadline?
+        answer: Only in very rare cases, and it needs approval. Write to us and explain the reason.
+        links:
+          - label: Authorship
+            url: /cfp#authorship
+        form_type: 2
+      - id: replace-pdf
+        question: Can I replace my PDF after the deadline?
+        answer: >-
+          No. You can correct metadata and the Responsible NLP Checklist for 48 hours
+          after the deadline.
+        links:
+          - label: "What forms need to be submitted?"
+            url: /authors#submission-forms
+        form_type: 2
+      - id: withdraw
+        question: How do I withdraw?
+        answer: >-
+          Use the trash can icon in OpenReview, before the meta-review. If you withdraw
+          more than 48 hours after the deadline, you cannot resubmit in the next cycle.
+        links:
+          - label: "How to withdraw your paper?"
+            url: /authors#withdrawal
+          - label: Withdrawal Policy
+            url: /cfp#withdrawal
+        form_type: 2
+
+  - id: reviews
+    icon: message
+    title: Reviews and decisions
+    summary: Review concerns, desk rejection, ethics and commitment
+    questions:
+      - id: review-concern
+        question: I have a concern about a review
+        answer: >-
+          Use the review issue report in OpenReview, after the author discussion period
+          ends. It is for reviews that do not follow the guidelines, including
+          unprofessional tone. It is not for scientific disagreement.
+        links:
+          - label: Review issue reporting
+            url: /authors#step2.2
+        form_type: 10
+      - id: meta-review-concern
+        question: I have a concern about a meta-review
+        answer: >-
+          Use the meta-review issue report in OpenReview. It is for procedural problems
+          or serious policy violations. It is not for scientific disagreement.
+        links:
+          - label: Meta-review issue reporting
+            url: /authors#step3.2
+        form_type: 10
+      - id: missing-review
+        question: A review is missing
+        answer: Write to us with your submission number.
+        form_type: 10
+      - id: desk-rejected
+        question: My paper was desk rejected
+        answer: >-
+          Read the reason in OpenReview first. If you still have a question, write to us
+          with your submission number.
+        links:
+          - label: Desk Rejection
+            url: /cfp#dr
+          - label: "How to avoid desk rejection?"
+            url: /authors#desk-reject
+        form_type: 3
+      - id: ethics-flag
+        question: My paper was flagged for ethics review
+        answer: Write to us with your submission number.
+        links:
+          - label: Ethics Policy
+            url: /cfp#ethics
+          - label: Ethics Review Flagging Guidelines
+            url: /ethics-flagging-guidelines/
+        form_type: 8
+      - id: commit
+        question: How do I commit to a conference?
+        answer: >-
+          You have 6 months from the meta-review release. Each venue has its own form
+          and deadline.
+        links:
+          - label: "Step 5: Commitment"
+            url: /authors#step5
+          - label: Submission to Participating Venues
+            url: /dates#submission-to-participating-venues
+        form_type: 10
+
+  - id: service
+    icon: users
+    title: My work as a reviewer, AC or SAC
+    summary: Emergencies, consoles, emergency assignments and certificates
+    questions:
+      - id: emergency
+        question: I have an emergency or will be late
+        answer: >-
+          Use one of the two forms on the paper's page in OpenReview, as soon as
+          possible. If you cannot finish on time because of an emergency, use the
+          emergency declaration. If you will finish with a short delay, use the delay
+          notification. If you are a designated service contributor with an emergency,
+          you must also name a qualified replacement who has agreed.
+        links:
+          - label: Emergency declaration
+            url: /reviewerguidelines#emergency
+          - label: Delay notification
+            url: /reviewerguidelines#delay
+          - label: "What if I have an emergency? (SACs)"
+            url: /sacguidelines#what-if-i-have-an-emergency
+        form_type: 4
+      - id: console
+        question: How do I find my console?
+        answer: The guidelines give the link for each role.
+        links:
+          - label: "How to find the AC console?"
+            url: /acguidelines#openreview-how-to-find-the-ac-console
+          - label: Finding the SAC console
+            url: /sacguidelines#ac-checklists
+        form_type: 4
+      - id: emergency-assign
+        question: How do I assign an emergency reviewer or AC?
+        answer: Contact the person first. After they agree, assign them in OpenReview.
+        links:
+          - label: "How to assign emergency reviewers?"
+            url: /acguidelines#openreview-how-to-assign-emergency-reviewers
+          - label: "How to change AC assignments?"
+            url: /sacguidelines#change-AC-assignments
+        form_type: 4
+      - id: certificate
+        question: Can I get a certificate for my service?
+        answer: Yes. Enter your OpenReview ID on the certificate page.
+        links:
+          - label: ARR service certificates
+            url: https://arr-certificate.vercel.app/
+        form_type: 10
+
+  - id: qualifications
+    icon: award
+    title: Qualifications, service contributors and volunteering
+    summary: Qualification checker, manual verification and the service pool
+    questions:
+      - id: qualified
+        question: Am I qualified to review?
+        answer: Use the qualification checker.
+        links:
+          - label: "How to check if I am qualified?"
+            url: /qualifications#checker
+          - label: Reviewer qualifications
+            url: /qualifications#reviewer
+        form_type: 5
+      - id: checker-wrong
+        question: The checker result looks wrong
+        answer: >-
+          Check that your OpenReview profile lists your degree and the correct
+          publications. If you already passed manual verification, the checker does not
+          show it, and you do not need to do anything. If the result is still wrong,
+          write to us.
+        links:
+          - label: Qualification checker FAQ
+            url: /qualifications#checker
+        form_type: 5
+      - id: manual-verification
+        question: I have reviewing experience but not enough publications
+        answer: You may be able to apply for manual verification.
+        links:
+          - label: "How to apply for manual verification?"
+            url: /qualifications#manual-verification
+          - label: "Can I get qualified partly with publications and partly with reviewing?"
+            url: /qualifications#partial-credit
+        form_type: 6
+      - id: manual-verification-waiting
+        question: I applied for manual verification and am waiting
+        answer: Checks are done by hand and take longer near a deadline.
+        links:
+          - label: "How to apply for manual verification?"
+            url: /qualifications#manual-verification
+        form_type: 6
+      - id: manual-verification-valid
+        question: I was manually verified before. Is my qualification still valid?
+        answer: >-
+          Yes, it is valid. Note that if your qualification is based on venues outside
+          the core NLP venues, you can only support submissions in the matching track.
+        links:
+          - label: "How to apply for manual verification?"
+            url: /qualifications#manual-verification
+        form_type: 6
+      - id: service-contributor
+        question: My paper has no designated service contributor, or the wrong one
+        answer: >-
+          Open your submission in OpenReview and click "Edit". You can correct this until
+          48 hours after the submission deadline. A paper without a qualified contributor
+          goes into the lottery and may be desk rejected.
+        links:
+          - label: "How to avoid the lottery?"
+            url: /authors#lottery
+          - label: "What forms need to be submitted?"
+            url: /authors#submission-forms
+        form_type: 7
+      - id: volunteer
+        question: I want to volunteer as a reviewer
+        answer: >-
+          Thank you! There are two ways. If you qualify by your publications, use the
+          checker, then sign up for the service pool. If you qualify by your past
+          reviewing, apply for manual verification.
+        links:
+          - label: "How to check if I am qualified?"
+            url: /qualifications#checker
+          - label: "How to apply for manual verification?"
+            url: /qualifications#manual-verification
+        form_type: 6
+      - id: supported-paper-desk-rejected
+        question: The paper I support was desk rejected. Do I still have to review?
+        answer: >-
+          No. You no longer need to complete the reviews you committed to for that paper.
+          If you support another paper, you still need to complete the reviews for that
+          one.
+        links:
+          - label: Sustainable reviewing policy
+            url: /sustainable-reviewing-2026
+        form_type: 7
+
+  - id: technical
+    icon: monitor
+    title: OpenReview and technical problems
+    summary: Accounts, profiles and missing buttons
+    questions:
+      - id: openreview-account
+        question: I have a login, profile or ORCID problem
+        answer: Contact OpenReview support. ARR cannot fix OpenReview accounts.
+        links:
+          - label: OpenReview support
+            url: https://openreview.net/contact
+        form_type: 1
+      - id: missing-button
+        question: A button or option is missing
+        answer: Send us your OpenReview ID, the page link and a screenshot.
+        links:
+          - label: "How do I do X in OpenReview?"
+            url: /reviewerguidelines#q-how-do-i-do-x-in-openreview
+        form_type: 9
+
+  - id: other
+    icon: help
+    title: Something else
+    summary: Venue questions, publication ethics and harassment
+    questions:
+      - id: venue
+        question: I have a question about camera-ready papers, registration or visas
+        answer: >-
+          Contact the venue's organizers. You can find each venue on the dates page.
+        links:
+          - label: Submission to Participating Venues
+            url: /dates#submission-to-participating-venues
+          - label: "Step 6: Camera-ready"
+            url: /authors#step6
+        form_type: 10
+      - id: publication-ethics
+        question: I want to report a serious publication ethics violation
+        answer: Use the ACL Publication Ethics Committee's form.
+        links:
+          - label: Publication ethics report form
+            url: https://forms.gle/N5wyS7SYNPB1hf498
+          - label: "How to report a publication ethics problem?"
+            url: /acguidelines#pec
+        form_type: 8
+      - id: harassment
+        question: I want to report harassment
+        answer: Contact any member of the ACL Professional Conduct Committee.
+        links:
+          - label: ACL Professional Conduct Committee
+            url: https://www.aclweb.org/adminwiki/index.php/Professional_Conduct_Committee
+        form_type: none

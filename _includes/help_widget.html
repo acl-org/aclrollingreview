@@ -1,0 +1,972 @@
+{%- comment -%}
+  ARR help guide. Content lives in _data/help_guide.yml; icons in _includes/help_icon.html.
+  Usage: {% include help_widget.html %}
+  Deep links: /help?topic=<topic-id> or /help?q=<question-id>
+{%- endcomment -%}
+{%- assign guide = site.data.help_guide -%}
+{%- assign support_email = site.footer-links.email | default: "support@aclrollingreview.org" -%}
+{%- assign use_form = false -%}{%- if guide.form_url and guide.form_url != '' -%}{%- assign use_form = true -%}{%- endif -%}
+{%- assign fallback = guide.request_types[guide.fallback_form_type] -%}
+{%- assign fallback_email = guide.fallback_email | default: fallback.email -%}
+{%- capture fallback_href -%}{% if use_form %}{{ guide.form_url }}{% else %}mailto:{{ fallback_email }}?subject={{ fallback.label | uri_escape }}{% endif %}{%- endcapture -%}
+{%- capture fallback_target -%}{% if use_form %} target="_blank" rel="noopener noreferrer"{% endif %}{%- endcapture -%}
+{%- capture fallback_note -%}{% if use_form %}choose <span class="ah-chip">{{ fallback.label }}</span> in the form.{% else %}email <a class="ah-email" href="{{ fallback_href }}">{{ fallback_email }}</a>.{% endif %}{%- endcapture -%}
+<div class="arr-help" id="arr-help-guide" markdown="0">
+  <style>
+    #arr-help-guide {
+      --ah-navy: var(--navy, #162638);
+      --ah-navy-2: var(--navy-light, #243b52);
+      --ah-red: var(--red, #9f343c);
+      --ah-red-dark: var(--red-dark, #78262d);
+      --ah-ink: var(--ink, #182330);
+      --ah-soft: var(--ink-soft, #4a5663);
+      --ah-rule: var(--rule, #d8dee3);
+      --ah-surface: var(--surface, #f4f6f7);
+      --ah-tint: #edf1f5;
+      --ah-radius: 14px;
+      margin: 0.5rem 0 1.5rem;
+      font-family: var(--sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif);
+      color: var(--ah-ink);
+      line-height: 1.55;
+      scroll-margin-top: 96px;
+    }
+
+    #arr-help-guide *, #arr-help-guide *::before, #arr-help-guide *::after { box-sizing: border-box; }
+
+    #arr-help-guide p,
+    #arr-help-guide ul,
+    #arr-help-guide h3 { margin: 0; }
+
+    #arr-help-guide ul { list-style: none; padding: 0; }
+    #arr-help-guide li { margin: 0; padding: 0; }
+    #arr-help-guide li::marker { content: none; }
+
+    #arr-help-guide button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: 0;
+      padding: 0;
+      margin: 0;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    #arr-help-guide a { text-decoration: none; font-weight: inherit; }
+
+    #arr-help-guide .arr-help-icon { width: 20px; height: 20px; flex-shrink: 0; display: block; }
+
+    /* ---------- Hero with search ---------- */
+    #arr-help-guide .ah-hero {
+      position: relative;
+      background:
+        radial-gradient(120% 140% at 100% 0%, rgba(159, 52, 60, 0.35) 0%, rgba(159, 52, 60, 0) 55%),
+        linear-gradient(160deg, var(--ah-navy-2) 0%, var(--ah-navy) 70%);
+      color: #ffffff;
+      border-radius: var(--ah-radius) var(--ah-radius) 0 0;
+      padding: 30px 32px 28px;
+    }
+
+    #arr-help-guide .ah-hero-title {
+      font-family: var(--serif, Georgia, serif);
+      font-size: 1.9rem;
+      font-weight: 500;
+      line-height: 1.15;
+      margin: 0 0 8px;
+      color: #ffffff;
+    }
+
+    #arr-help-guide .ah-hero-text {
+      max-width: 640px;
+      font-size: 0.97rem;
+      color: rgba(255, 255, 255, 0.82);
+      margin-bottom: 20px;
+    }
+
+    #arr-help-guide .ah-search {
+      position: relative;
+      display: flex;
+      align-items: center;
+      background: #ffffff;
+      border-radius: 10px;
+      box-shadow: 0 10px 28px rgba(6, 14, 24, 0.28);
+    }
+
+    #arr-help-guide .ah-search > .arr-help-icon {
+      position: absolute;
+      left: 16px;
+      color: var(--ah-soft);
+      pointer-events: none;
+    }
+
+    #arr-help-guide .ah-search input {
+      width: 100%;
+      height: 54px;
+      border: 0;
+      border-radius: 10px;
+      padding: 0 48px 0 48px;
+      font-size: 1rem;
+      color: var(--ah-ink);
+      background: transparent;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    #arr-help-guide .ah-search input::placeholder { color: #7b8692; }
+    #arr-help-guide .ah-search input::-webkit-search-cancel-button { display: none; }
+    #arr-help-guide .ah-search input:focus { outline: none; }
+    #arr-help-guide .ah-search:focus-within { box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.55), 0 10px 28px rgba(6, 14, 24, 0.28); }
+
+    #arr-help-guide .ah-search-clear {
+      position: absolute;
+      right: 10px;
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      color: var(--ah-soft);
+    }
+
+    #arr-help-guide .ah-search-clear:hover { background: var(--ah-surface); color: var(--ah-ink); }
+    #arr-help-guide .ah-search-clear[hidden] { display: none; }
+
+    /* ---------- Body ---------- */
+    #arr-help-guide .ah-body {
+      border: 1px solid var(--ah-rule);
+      border-top: 0;
+      border-radius: 0 0 var(--ah-radius) var(--ah-radius);
+      padding: 28px 32px 30px;
+      background: #ffffff;
+      min-height: 280px;
+    }
+
+    #arr-help-guide .ah-view { display: none; }
+    #arr-help-guide .ah-view.active { display: block; animation: ahIn 0.22s ease; }
+
+    @keyframes ahIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #arr-help-guide .ah-view.active { animation: none; }
+      #arr-help-guide * { transition: none !important; }
+    }
+
+    #arr-help-guide .ah-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ah-soft);
+      margin-bottom: 14px;
+    }
+
+    /* ---------- Topic grid ---------- */
+    #arr-help-guide .ah-topics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    #arr-help-guide .ah-topic {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 18px;
+      border: 1px solid var(--ah-rule);
+      border-radius: 12px;
+      background: #ffffff;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+    }
+
+    #arr-help-guide .ah-topic:hover,
+    #arr-help-guide .ah-topic:focus-visible {
+      border-color: #a9b4bf;
+      box-shadow: 0 12px 26px rgba(22, 38, 56, 0.09);
+      transform: translateY(-2px);
+    }
+
+    #arr-help-guide .ah-topic-icon {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      background: var(--ah-tint);
+      color: var(--ah-navy);
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    #arr-help-guide .ah-topic:hover .ah-topic-icon,
+    #arr-help-guide .ah-topic:focus-visible .ah-topic-icon {
+      background: var(--ah-navy);
+      color: #ffffff;
+    }
+
+    #arr-help-guide .ah-topic-text { display: block; flex: 1; }
+
+    #arr-help-guide .ah-topic-title {
+      display: block;
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--ah-ink);
+      margin-bottom: 4px;
+    }
+
+    #arr-help-guide .ah-topic-summary {
+      display: block;
+      font-size: 0.86rem;
+      line-height: 1.45;
+      color: var(--ah-soft);
+    }
+
+    #arr-help-guide .ah-topic-count {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.8rem;
+      font-weight: 650;
+      color: var(--ah-soft);
+      transition: color 0.18s ease;
+    }
+
+    #arr-help-guide .ah-topic-count .arr-help-icon { width: 15px; height: 15px; transition: transform 0.18s ease; }
+    #arr-help-guide .ah-topic:hover .ah-topic-count { color: var(--ah-red-dark); }
+    #arr-help-guide .ah-topic:hover .ah-topic-count .arr-help-icon { transform: translateX(3px); }
+
+    /* Last topic ("Something else") spans the full row */
+    #arr-help-guide .ah-topics li.is-wide { grid-column: 1 / -1; }
+    #arr-help-guide li.is-wide .ah-topic { flex-direction: row; align-items: center; gap: 16px; padding: 14px 18px; }
+    #arr-help-guide li.is-wide .ah-topic-title { margin-bottom: 2px; }
+
+    /* ---------- Breadcrumbs ---------- */
+    #arr-help-guide .ah-crumbs {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      color: var(--ah-soft);
+      margin-bottom: 18px;
+    }
+
+    #arr-help-guide .ah-crumbs button {
+      font-weight: 600;
+      color: var(--ah-navy-2);
+      border-radius: 4px;
+    }
+
+    #arr-help-guide .ah-crumbs button:hover { color: var(--ah-red); text-decoration: underline; text-underline-offset: 3px; }
+    #arr-help-guide .ah-crumbs .ah-sep { color: #a9b4bf; }
+    #arr-help-guide .ah-crumbs .ah-current { color: var(--ah-soft); }
+
+    /* ---------- Topic header ---------- */
+    #arr-help-guide .ah-topic-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    #arr-help-guide .ah-topic-head .ah-topic-icon { background: var(--ah-navy); color: #ffffff; }
+
+    #arr-help-guide .ah-title {
+      font-family: var(--serif, Georgia, serif);
+      font-size: 1.6rem;
+      font-weight: 500;
+      line-height: 1.2;
+      color: var(--ah-ink);
+      outline: none;
+    }
+
+    #arr-help-guide .ah-topic-head .ah-title { font-size: 1.45rem; }
+    #arr-help-guide .ah-sub { font-size: 0.9rem; color: var(--ah-soft); margin-top: 3px; }
+
+    /* ---------- Question list ---------- */
+    #arr-help-guide .ah-qlist {
+      border: 1px solid var(--ah-rule);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    #arr-help-guide .ah-qlist li + li { border-top: 1px solid var(--ah-rule); }
+
+    #arr-help-guide .ah-q {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 15px 18px;
+      background: #ffffff;
+      transition: background 0.15s ease;
+    }
+
+    #arr-help-guide .ah-q:hover,
+    #arr-help-guide .ah-q:focus-visible { background: var(--ah-surface); }
+
+    #arr-help-guide .ah-q-text { flex: 1; display: block; }
+
+    #arr-help-guide .ah-q-question {
+      display: block;
+      font-size: 0.98rem;
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--ah-ink);
+    }
+
+    #arr-help-guide .ah-q-topic { display: block; font-size: 0.8rem; color: var(--ah-soft); margin-top: 2px; }
+    #arr-help-guide .ah-q mark { background: #fdf0d5; color: inherit; border-radius: 3px; padding: 0 1px; }
+
+    #arr-help-guide .ah-q > .arr-help-icon {
+      color: #98a3ae;
+      width: 18px;
+      height: 18px;
+      transition: transform 0.15s ease, color 0.15s ease;
+    }
+
+    #arr-help-guide .ah-q:hover > .arr-help-icon { color: var(--ah-red); transform: translateX(3px); }
+
+    #arr-help-guide .ah-empty {
+      border: 1px dashed #b7c0c8;
+      border-radius: 12px;
+      padding: 26px 20px;
+      text-align: center;
+      color: var(--ah-soft);
+      font-size: 0.95rem;
+    }
+
+    #arr-help-guide .ah-empty strong { color: var(--ah-ink); }
+
+    /* ---------- "Can't find it" strip ---------- */
+    #arr-help-guide .ah-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--ah-rule);
+      font-size: 0.92rem;
+      color: var(--ah-soft);
+    }
+
+    #arr-help-guide .ah-foot a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 650;
+      color: var(--ah-red-dark);
+    }
+
+    #arr-help-guide .ah-foot a:hover { color: var(--ah-red); text-decoration: underline; text-underline-offset: 3px; }
+    #arr-help-guide .ah-foot a .arr-help-icon { width: 16px; height: 16px; }
+
+    /* ---------- Answer card ---------- */
+    #arr-help-guide .ah-card .ah-title { margin-bottom: 14px; }
+
+    #arr-help-guide .ah-answer {
+      font-size: 1.05rem;
+      line-height: 1.7;
+      color: var(--ah-ink);
+      max-width: 680px;
+    }
+
+    #arr-help-guide .ah-answer a { color: var(--ah-red-dark); text-decoration: underline; }
+
+    #arr-help-guide .ah-links {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    #arr-help-guide .ah-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 1px solid var(--ah-rule);
+      border-radius: 10px;
+      color: var(--ah-ink);
+      background: #ffffff;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    #arr-help-guide .ah-link:hover,
+    #arr-help-guide .ah-link:focus-visible {
+      border-color: #a9b4bf;
+      box-shadow: 0 6px 16px rgba(22, 38, 56, 0.08);
+      color: var(--ah-ink);
+    }
+
+    #arr-help-guide .ah-link-icon {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      background: var(--ah-tint);
+      color: var(--ah-navy);
+    }
+
+    #arr-help-guide .ah-link-icon .arr-help-icon { width: 17px; height: 17px; }
+    #arr-help-guide .ah-link-text { flex: 1; min-width: 0; display: block; }
+    #arr-help-guide .ah-link-label { display: block; font-weight: 650; font-size: 0.94rem; line-height: 1.3; }
+
+    #arr-help-guide .ah-link-host {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--ah-soft);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    #arr-help-guide .ah-link > .arr-help-icon { width: 16px; height: 16px; color: #98a3ae; }
+    #arr-help-guide .ah-link:hover > .arr-help-icon { color: var(--ah-red); }
+
+    #arr-help-guide .ah-contact {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-top: 26px;
+      padding: 18px 20px;
+      background: var(--ah-surface);
+      border-radius: 12px;
+    }
+
+    #arr-help-guide .ah-contact-icon {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: #ffffff;
+      color: var(--ah-red);
+      flex-shrink: 0;
+      box-shadow: 0 1px 2px rgba(22, 38, 56, 0.08);
+    }
+
+    #arr-help-guide .ah-contact-text { flex: 1; min-width: 0; font-size: 0.9rem; color: var(--ah-soft); line-height: 1.6; }
+    #arr-help-guide .ah-contact-actions { display: flex; flex-wrap: wrap; gap: 8px; flex-shrink: 0; }
+
+    #arr-help-guide .ah-email {
+      font-weight: 650;
+      color: var(--ah-red-dark);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      overflow-wrap: anywhere;
+    }
+
+    #arr-help-guide .ah-email:hover { color: var(--ah-red); }
+    #arr-help-guide .ah-copy { padding: 10px 14px; border-radius: 9px; }
+    #arr-help-guide .ah-copy > span { display: inline-flex; align-items: center; gap: 7px; }
+    #arr-help-guide .ah-copy > span[hidden] { display: none; }
+    #arr-help-guide .ah-copy-done { color: #15803d; }
+    #arr-help-guide .ah-contact-text strong { display: block; font-size: 1rem; color: var(--ah-ink); margin-bottom: 2px; }
+
+    #arr-help-guide .ah-chip {
+      display: inline-block;
+      padding: 1px 9px;
+      border: 1px solid var(--ah-rule);
+      border-radius: 999px;
+      background: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 650;
+      color: var(--ah-ink);
+      white-space: nowrap;
+    }
+
+    #arr-help-guide .ah-btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 9px;
+      background: var(--ah-navy);
+      color: #ffffff;
+      font-weight: 650;
+      font-size: 0.94rem;
+      white-space: nowrap;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    #arr-help-guide .ah-btn-primary:hover { background: var(--ah-red); color: #ffffff; transform: translateY(-1px); }
+    #arr-help-guide .ah-btn-primary .arr-help-icon { width: 16px; height: 16px; }
+
+    #arr-help-guide .ah-cardnav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 22px;
+    }
+
+    #arr-help-guide .ah-btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 13px;
+      border: 1px solid var(--ah-rule);
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ah-navy-2);
+      background: #ffffff;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    #arr-help-guide .ah-btn-ghost:hover { background: var(--ah-surface); border-color: #b7c0c8; }
+    #arr-help-guide .ah-btn-ghost .arr-help-icon { width: 15px; height: 15px; }
+
+    #arr-help-guide .ah-more {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--ah-rule);
+    }
+
+    #arr-help-guide .ah-more ul { display: flex; flex-direction: column; gap: 6px; }
+
+    #arr-help-guide .ah-more button {
+      font-size: 0.93rem;
+      color: var(--ah-navy-2);
+      font-weight: 550;
+      line-height: 1.45;
+    }
+
+    #arr-help-guide .ah-more button:hover { color: var(--ah-red); text-decoration: underline; text-underline-offset: 3px; }
+
+    #arr-help-guide :focus-visible { outline: 3px solid var(--focus, #2b6cb0); outline-offset: 2px; }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 820px) {
+      #arr-help-guide .ah-topics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 560px) {
+      #arr-help-guide .ah-hero { padding: 22px 18px 20px; }
+      #arr-help-guide .ah-hero-title { font-size: 1.55rem; }
+      #arr-help-guide .ah-body { padding: 20px 16px 22px; }
+      #arr-help-guide .ah-topics { grid-template-columns: 1fr; gap: 10px; }
+      #arr-help-guide .ah-topic { flex-direction: row; align-items: center; gap: 14px; padding: 14px; }
+      #arr-help-guide .ah-topic-count { display: none; }
+      #arr-help-guide .ah-title { font-size: 1.4rem; }
+      #arr-help-guide .ah-contact { flex-direction: column; align-items: flex-start; }
+      #arr-help-guide .ah-contact-actions { width: 100%; flex-direction: column; }
+      #arr-help-guide .ah-contact-actions > * { width: 100%; justify-content: center; }
+      #arr-help-guide .ah-q { padding: 14px; }
+    }
+  </style>
+
+  <div class="ah-hero">
+    <h2 class="ah-hero-title">How can we help?</h2>
+    <p class="ah-hero-text">{{ guide.welcome }}</p>
+    <div class="ah-search" role="search">
+      {% include help_icon.html name="search" %}
+      <input type="search" id="arr-help-search" placeholder="Search questions, e.g. withdraw, certificate, checker" aria-label="Search common questions" autocomplete="off" spellcheck="false">
+      <button type="button" class="ah-search-clear" aria-label="Clear search" hidden>{% include help_icon.html name="x" %}</button>
+    </div>
+  </div>
+
+  <div class="ah-body">
+    <noscript>
+      <p class="ah-empty">This guide needs JavaScript. You can write to us at <a href="mailto:{{ support_email }}">{{ support_email }}</a>.</p>
+    </noscript>
+
+    {%- comment -%} ---------- Home: topics ---------- {%- endcomment -%}
+    <div class="ah-view active" data-view="topics">
+      <h3 class="ah-label" tabindex="-1">Browse by topic</h3>
+      <ul class="ah-topics">
+        {%- for topic in guide.topics %}
+        <li{% if forloop.last %} class="is-wide"{% endif %}>
+          <button type="button" class="ah-topic" data-go-topic="{{ topic.id }}">
+            <span class="ah-topic-icon">{% include help_icon.html name=topic.icon %}</span>
+            <span class="ah-topic-text">
+              <span class="ah-topic-title">{{ topic.title }}</span>
+              <span class="ah-topic-summary">{{ topic.summary }}</span>
+            </span>
+            <span class="ah-topic-count">{{ topic.questions.size }} question{% if topic.questions.size != 1 %}s{% endif %} {% include help_icon.html name="arrow-right" %}</span>
+          </button>
+        </li>
+        {%- endfor %}
+      </ul>
+      <div class="ah-foot">
+        <span>Can't find your topic? Please {{ fallback_note }}</span>
+        <a href="{{ fallback_href }}"{{ fallback_target }} data-help-form data-request-type="{{ guide.fallback_form_type }}" data-card="not-listed">Write to us {% include help_icon.html name="arrow-right" %}</a>
+      </div>
+    </div>
+
+    {%- comment -%} ---------- Search results (filled by script) ---------- {%- endcomment -%}
+    <div class="ah-view" data-view="search">
+      <nav class="ah-crumbs" aria-label="Breadcrumb">
+        <button type="button" data-go-start>All topics</button><span class="ah-sep">/</span><span class="ah-current">Search</span>
+      </nav>
+      <h3 class="ah-label" data-search-count tabindex="-1">Results</h3>
+      <ul class="ah-qlist" data-search-results></ul>
+      <div class="ah-empty" data-search-empty hidden>
+        <p>No questions match <strong data-search-term></strong>.</p>
+        <p style="margin-top:6px">Try another word, <button type="button" data-go-start style="color:var(--ah-red-dark);font-weight:650;text-decoration:underline">browse the topics</button>, or <a href="{{ fallback_href }}"{{ fallback_target }} data-help-form data-request-type="{{ guide.fallback_form_type }}" data-card="search-empty" style="color:var(--ah-red-dark);font-weight:650;text-decoration:underline">write to us</a>.</p>
+      </div>
+    </div>
+
+    {%- for topic in guide.topics %}
+
+    {%- comment -%} ---------- Topic: list of questions ---------- {%- endcomment -%}
+    <div class="ah-view" data-view="topic-{{ topic.id }}">
+      <nav class="ah-crumbs" aria-label="Breadcrumb">
+        <button type="button" data-go-start>All topics</button><span class="ah-sep">/</span><span class="ah-current">{{ topic.title }}</span>
+      </nav>
+      <div class="ah-topic-head">
+        <span class="ah-topic-icon">{% include help_icon.html name=topic.icon %}</span>
+        <div>
+          <h3 class="ah-title" tabindex="-1">{{ topic.title }}</h3>
+          <p class="ah-sub">{{ topic.summary }}</p>
+        </div>
+      </div>
+      <ul class="ah-qlist">
+        {%- for q in topic.questions %}
+        <li>
+          <button type="button" class="ah-q" data-go-question="{{ q.id }}">
+            <span class="ah-q-text"><span class="ah-q-question">{{ q.question }}</span></span>
+            {% include help_icon.html name="chevron" %}
+          </button>
+        </li>
+        {%- endfor %}
+      </ul>
+      <div class="ah-foot">
+        <span>Not here? Please {{ fallback_note }}</span>
+        <a href="{{ fallback_href }}"{{ fallback_target }} data-help-form data-request-type="{{ guide.fallback_form_type }}" data-card="topic-{{ topic.id }}">Write to us {% include help_icon.html name="arrow-right" %}</a>
+      </div>
+    </div>
+
+    {%- for q in topic.questions %}
+
+    {%- comment -%} ---------- Answer card ---------- {%- endcomment -%}
+    {%- assign rt = nil -%}
+    {%- if q.form_type != 'none' -%}{%- assign rt = guide.request_types[q.form_type] -%}{%- endif %}
+    <div class="ah-view ah-card" data-view="q-{{ q.id }}" data-topic="{{ topic.id }}"
+         data-search-q="{{ q.question | escape }}"
+         data-search-a="{{ q.answer | strip_html | escape }}"
+         data-search-t="{{ topic.title | escape }}">
+      <nav class="ah-crumbs" aria-label="Breadcrumb">
+        <button type="button" data-go-start>All topics</button><span class="ah-sep">/</span><button type="button" data-go-topic="{{ topic.id }}">{{ topic.title }}</button>
+      </nav>
+
+      <h3 class="ah-title" tabindex="-1">{{ q.question }}</h3>
+      <div class="ah-answer">{{ q.answer | markdownify | remove: '<p>' | remove: '</p>' | strip }}</div>
+
+      {%- if q.links and q.links.size > 0 %}
+      <div class="ah-links">
+        {%- for link in q.links %}
+        {%- if link.url contains '://' %}
+        {%- assign host = link.url | split: '/' | slice: 2 | first | remove: 'www.' %}
+        <a class="ah-link" href="{{ link.url }}" target="_blank" rel="noopener noreferrer">
+          <span class="ah-link-icon">{% include help_icon.html name="link" %}</span>
+          <span class="ah-link-text"><span class="ah-link-label">{{ link.label }}</span><span class="ah-link-host">{{ host }} · opens in a new tab</span></span>
+          {% include help_icon.html name="external" %}
+        </a>
+        {%- else %}
+        {%- assign link_path = link.url | split: '#' | first %}
+        {%- assign link_page = site.pages | where: "url", link_path | first %}
+        {%- unless link_page %}{% assign link_page = site.posts | where: "url", link_path | first %}{% endunless %}
+        {%- unless link_page %}{% assign link_path_slash = link_path | append: "/" %}{% assign link_page = site.posts | where: "url", link_path_slash | first %}{% endunless %}
+        {%- assign link_page_title = link_page.title | default: "ARR website" %}
+        {%- assign link_page_upper = link_page_title | upcase %}
+        {%- if link_page_upper == link_page_title %}{% assign link_page_title = link_page_title | capitalize %}{% endif %}
+        <a class="ah-link" href="{{ site.baseurl }}{{ link.url }}">
+          <span class="ah-link-icon">{% include help_icon.html name="file" %}</span>
+          <span class="ah-link-text"><span class="ah-link-label">{{ link.label }}</span><span class="ah-link-host">{{ link_page_title }}</span></span>
+          {% include help_icon.html name="arrow-right" %}
+        </a>
+        {%- endif %}
+        {%- endfor %}
+      </div>
+      {%- endif %}
+
+      {%- if rt %}
+      {%- capture contact_href -%}{% if use_form %}{{ guide.form_url }}{% else %}mailto:{{ rt.email }}?subject={{ rt.label | uri_escape }}{% endif %}{%- endcapture %}
+      <div class="ah-contact">
+        <span class="ah-contact-icon">{% include help_icon.html name="mail" %}</span>
+        <div class="ah-contact-text">
+          <strong>Still need help?</strong>
+          {%- if use_form %}
+          Use the form and choose <span class="ah-chip">{{ rt.label }}</span> as the request type.
+          {%- else %}
+          Email <a class="ah-email" href="{{ contact_href }}">{{ rt.email }}</a> with the subject <span class="ah-chip">{{ rt.label }}</span>
+          {%- endif %}
+        </div>
+        <div class="ah-contact-actions">
+          <a class="ah-btn-primary" href="{{ contact_href }}"{% if use_form %} target="_blank" rel="noopener noreferrer"{% endif %}
+             data-help-form data-request-type="{{ q.form_type }}" data-card="{{ q.id }}">{% if use_form %}I still need help{% else %}Email us{% endif %} {% include help_icon.html name="arrow-right" %}</a>
+          {%- unless use_form %}
+          <button type="button" class="ah-btn-ghost ah-copy" data-copy="{{ rt.email }}" data-card="{{ q.id }}">
+            <span class="ah-copy-idle">{% include help_icon.html name="copy" %} Copy address</span>
+            <span class="ah-copy-done" hidden>{% include help_icon.html name="check" %} Copied</span>
+          </button>
+          {%- endunless %}
+        </div>
+      </div>
+      {%- endif %}
+
+      <div class="ah-cardnav">
+        <button type="button" class="ah-btn-ghost" data-go-topic="{{ topic.id }}">{% include help_icon.html name="arrow-left" %} Back</button>
+        <button type="button" class="ah-btn-ghost" data-go-start>{% include help_icon.html name="restart" %} Start over</button>
+      </div>
+
+      {%- if topic.questions.size > 1 %}
+      <div class="ah-more">
+        <p class="ah-label">More in {{ topic.title }}</p>
+        <ul>
+          {%- for other in topic.questions %}
+          {%- unless other.id == q.id %}
+          <li><button type="button" data-go-question="{{ other.id }}">{{ other.question }}</button></li>
+          {%- endunless %}
+          {%- endfor %}
+        </ul>
+      </div>
+      {%- endif %}
+    </div>
+    {%- endfor %}
+    {%- endfor %}
+  </div>
+
+  <script>
+    (function () {
+      var root = document.getElementById('arr-help-guide');
+      if (!root) return;
+
+      var views = root.querySelectorAll('.ah-view');
+      var input = root.querySelector('#arr-help-search');
+      var clearBtn = root.querySelector('.ah-search-clear');
+      var resultsList = root.querySelector('[data-search-results]');
+      var resultsCount = root.querySelector('[data-search-count]');
+      var emptyBox = root.querySelector('[data-search-empty]');
+      var emptyTerm = root.querySelector('[data-search-term]');
+      var chevron = root.querySelector('.ah-q > svg');
+      var current = 'topics';
+      var noResultTimer = null;
+
+      if (window.matchMedia && window.matchMedia('(max-width: 560px)').matches) {
+        input.placeholder = 'Search, e.g. withdraw';
+      }
+
+      // Search index built from the rendered answer cards.
+      var index = Array.prototype.map.call(root.querySelectorAll('.ah-card'), function (el) {
+        var q = el.getAttribute('data-search-q') || '';
+        return {
+          id: el.getAttribute('data-view').slice(2),
+          question: q,
+          topic: el.getAttribute('data-search-t') || '',
+          qLower: q.toLowerCase(),
+          allLower: (q + ' ' + (el.getAttribute('data-search-a') || '')).toLowerCase()
+        };
+      });
+
+      function track(name, params) {
+        if (typeof window.gtag === 'function') window.gtag('event', name, params);
+      }
+
+      function findView(name) {
+        return root.querySelector('.ah-view[data-view="' + name + '"]');
+      }
+
+      function viewFromUrl() {
+        var params = new URLSearchParams(window.location.search);
+        if (params.get('q') && findView('q-' + params.get('q'))) return 'q-' + params.get('q');
+        if (params.get('topic') && findView('topic-' + params.get('topic'))) return 'topic-' + params.get('topic');
+        return 'topics';
+      }
+
+      function urlForView(name) {
+        var params = new URLSearchParams(window.location.search);
+        params.delete('q');
+        params.delete('topic');
+        if (name.indexOf('q-') === 0) params.set('q', name.slice(2));
+        else if (name.indexOf('topic-') === 0) params.set('topic', name.slice(6));
+        var qs = params.toString();
+        return window.location.pathname + (qs ? '?' + qs : '') + window.location.hash;
+      }
+
+      function show(name, opts) {
+        opts = opts || {};
+        var target = findView(name) || findView('topics');
+        name = target.getAttribute('data-view');
+        views.forEach(function (v) { v.classList.remove('active'); });
+        target.classList.add('active');
+        current = name;
+
+        if (opts.push && name !== 'search') {
+          history.pushState({ arrHelp: name }, '', urlForView(name));
+        }
+        if (opts.focus) {
+          var heading = target.querySelector('.ah-title, .ah-label');
+          if (heading) heading.focus({ preventScroll: true });
+          if (root.getBoundingClientRect().top < 0) root.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        if (name.indexOf('q-') === 0) track('help_card_view', { card: name.slice(2) });
+      }
+
+      function clearSearch() {
+        input.value = '';
+        clearBtn.hidden = true;
+      }
+
+      // ---------- Search ----------
+      function escapeHtml(s) {
+        return s.replace(/[&<>"']/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+      }
+
+      function escapeRegExp(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+
+      function highlight(text, words) {
+        var html = escapeHtml(text);
+        if (!words.length) return html;
+        var re = new RegExp('(' + words.map(function (w) { return escapeRegExp(escapeHtml(w)); }).join('|') + ')', 'gi');
+        return html.replace(re, '<mark>$1</mark>');
+      }
+
+      function runSearch() {
+        var term = input.value.trim();
+        clearBtn.hidden = term.length === 0;
+        clearTimeout(noResultTimer);
+
+        if (term.length < 2) {
+          if (current === 'search') show(viewFromUrl());
+          return;
+        }
+
+        var words = term.toLowerCase().split(/\s+/).filter(Boolean);
+        var hits = index
+          .map(function (item, i) {
+            var score = 0;
+            for (var w = 0; w < words.length; w++) {
+              if (item.allLower.indexOf(words[w]) === -1) return null;
+              score += item.qLower.indexOf(words[w]) !== -1 ? 3 : 1;
+            }
+            return { item: item, score: score, i: i };
+          })
+          .filter(Boolean)
+          .sort(function (a, b) { return b.score - a.score || a.i - b.i; });
+
+        resultsList.innerHTML = '';
+        hits.forEach(function (h) {
+          var li = document.createElement('li');
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'ah-q';
+          btn.setAttribute('data-go-question', h.item.id);
+          btn.setAttribute('data-from-search', '');
+          btn.innerHTML =
+            '<span class="ah-q-text"><span class="ah-q-question">' + highlight(h.item.question, words) +
+            '</span><span class="ah-q-topic">' + escapeHtml(h.item.topic) + '</span></span>';
+          if (chevron) btn.appendChild(chevron.cloneNode(true));
+          li.appendChild(btn);
+          resultsList.appendChild(li);
+        });
+
+        resultsList.hidden = hits.length === 0;
+        emptyBox.hidden = hits.length !== 0;
+        emptyTerm.textContent = '\u201C' + term + '\u201D';
+        resultsCount.textContent = hits.length === 1 ? '1 matching question' : hits.length + ' matching questions';
+
+        if (current !== 'search') show('search');
+        if (!hits.length) {
+          noResultTimer = setTimeout(function () { track('help_search_no_results', { search_term: term }); }, 1200);
+        }
+      }
+
+      input.addEventListener('input', runSearch);
+
+      input.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          clearSearch();
+          runSearch();
+        } else if (e.key === 'Enter') {
+          e.preventDefault();
+          var first = resultsList.querySelector('.ah-q');
+          if (current === 'search' && first) first.click();
+        }
+      });
+
+      clearBtn.addEventListener('click', function () {
+        clearSearch();
+        runSearch();
+        input.focus();
+      });
+
+      // ---------- Copy email address ----------
+      function copyAddress(btn) {
+        var text = btn.getAttribute('data-copy');
+        var done = function () {
+          var idle = btn.querySelector('.ah-copy-idle');
+          var ok = btn.querySelector('.ah-copy-done');
+          idle.hidden = true;
+          ok.hidden = false;
+          clearTimeout(btn._ahTimer);
+          btn._ahTimer = setTimeout(function () { idle.hidden = false; ok.hidden = true; }, 2000);
+          track('help_copy_email', { card: btn.getAttribute('data-card'), email: text });
+        };
+        var fallback = function () {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); done(); } catch (err) { window.prompt('Copy this address:', text); }
+          document.body.removeChild(ta);
+        };
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(done, fallback);
+        } else {
+          fallback();
+        }
+      }
+
+      // ---------- Navigation ----------
+      root.addEventListener('click', function (e) {
+        var copyBtn = e.target.closest('[data-copy]');
+        if (copyBtn && root.contains(copyBtn)) {
+          copyAddress(copyBtn);
+          return;
+        }
+
+        var el = e.target.closest('[data-go-topic], [data-go-question], [data-go-start], [data-help-form]');
+        if (!el || !root.contains(el)) return;
+
+        if (el.hasAttribute('data-help-form')) {
+          track('help_form_click', { card: el.getAttribute('data-card'), request_type: el.getAttribute('data-request-type') });
+          return; // let the link open normally
+        }
+
+        var name = 'topics';
+        if (el.hasAttribute('data-go-topic')) name = 'topic-' + el.getAttribute('data-go-topic');
+        else if (el.hasAttribute('data-go-question')) name = 'q-' + el.getAttribute('data-go-question');
+
+        if (el.hasAttribute('data-from-search')) track('help_search_select', { search_term: input.value.trim(), card: name.slice(2) });
+        if (name === 'topics' || !el.hasAttribute('data-from-search')) clearSearch();
+
+        show(name, { push: true, focus: true });
+      });
+
+      window.addEventListener('popstate', function () {
+        clearSearch();
+        show(viewFromUrl(), { focus: true });
+      });
+
+      var initial = viewFromUrl();
+      if (initial !== 'topics') {
+        show(initial);
+        root.scrollIntoView({ block: 'start' });
+      }
+    })();
+  </script>
+</div>

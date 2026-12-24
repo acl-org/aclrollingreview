@@ -255,6 +255,8 @@ Any new ACs added to the pool should be **qualified according to the [minimal AR
 
 ## How to contact ARR team?
 
+Please check the [Help and contact](/help) page first. If your question is not answered there:
+
 - For questions on how to use OpenReview to complete your tasks, please contact our Support Team  (`support@aclrollingreview.org`).
 - For technical difficulties, errors, and generally in case of suspicious behavior of the OpenReview system, please contact the Tech team (`tech@aclrollingreview.org`).
 - For content-based questions (e.g., about the submissions themselves, doubts about AE decisions and tasks, concerns about reviewer assignments, etc.), please contact the  editors-in-chief and associated conference PCs at `editors@aclrollingreview.org`.
