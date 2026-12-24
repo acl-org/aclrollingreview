@@ -6,9 +6,9 @@ permalink: /organization
 
 {% include admonition.html type="warning" title="Important changes!" body="If you have assignments as a reviewer or area chair, and you have an emergency, do **not** reach out to the editors. You should file an [emergency declaration form](https://aclrollingreview.org/reviewerguidelines#emergency) or a [delay notification form](https://aclrollingreview.org/reviewerguidelines#delay) in the forum for the respective submission(s)." %}
 
-For other questions related to specific cycles, please write to <a href="mailto:editors@aclrollingreview.org">editors@aclrollingreview.org</a>. Do NOT contact the individual editors listed in this page directly. The ARR editors take turns working in different cycles, and the emails to the editors@aclrollingreview.org go into our ticketing system, where they are then assigned to the right team.
+{% include admonition.html type="question" title="Have a question? Start with the help page" body="Please check the [Help and contact](/help) page first. It answers common questions about submissions, reviewing and qualifications, and if yours is not there, it tells you which address to write to." %}
 
-For general support regarding ARR please contact <a href="mailto:support@aclrollingreview.org">support@aclrollingreview.org</a>.
+Do NOT contact the individual editors listed in this page directly. The ARR editors take turns working in different cycles, and emails to <a href="mailto:editors@aclrollingreview.org">editors@aclrollingreview.org</a> go into our ticketing system, where they are then assigned to the right team.
 
 ## Editors in Chief
 

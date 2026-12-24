@@ -255,7 +255,7 @@ When meta-reviewing a paper that is a resubmission, consider the following:
 
 ## How to ask a question?
 
-If your question is not answered in this [FAQ](#faq):
+If your question is not answered in this [FAQ](#faq), please check the [Help and contact](/help) page first. If it is not answered there either:
 
 * You can always [communicate with SACs](#openreview-how-to-contact-sacs-reviewers-eics) by selecting them as readers and posting an official comment inside OpenReview
 * For questions on how to use OpenReview to complete your tasks, please contact our Support Team  ([support@aclrollingreview.org](mailto:support@aclrollingreview.org));
