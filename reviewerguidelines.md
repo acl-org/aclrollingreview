@@ -551,6 +551,8 @@ As a fresh reviewer, you should form your own opinion of the paper.  Note that y
 
 ## Q: How can I ask a question not answered in this FAQ?
 
+Please check the [Help and contact](/help) page first. If your question is not answered there:
+
 * For questions on how to use OpenReview to complete your tasks, please contact our Support Team  ([support@aclrollingreview.org](mailto:support@aclrollingreview.org));
 
 * For technical difficulties, errors, and generally in case of suspicious behavior of the OpenReview system, please contact the Tech team ([tech@aclrollingreview.org](mailto:tech@aclrollingreview.org));
