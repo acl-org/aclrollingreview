@@ -63,6 +63,9 @@ A: You need at least 2 qualifying publications in ACL anthology to qualify for a
 Q: Venue X also has work corresponding to other ACL tracks / My non-ACL pubs can show my qualifications for other tracks <br/>
 A: We are aware that many of the venues we recognize also publish work relevant to many ARR tracks, and the crude mapping may not do justice to individual cases. However, more fine-grained distinctions would require case-by-case consideration, which we cannot provide at this scale. For example, it is absolutely true that many interpretability papers are published in ICLR/ICML -- but not everyone publishing in those venues can be assumed to know this area, in addition to general machine learning methodology. The current heuristic is a compromise, which allows us to be more inclusive to other communities for at least their main stated area.
 
+Q: What about the special theme track? <br/>
+A: The list of tracks relevant to the theme track will be updated for each conference. Those who qualify for these tracks, can also serve as service contributors in the theme track. For January 2027 theme track, the qualifying tracks will be: Machine Learning, Computational Social Science and Cultural Analytics, Ethics, Bias, and Fairness, Multilingualism and Cross-Lingual NLP, Human-Computer Interaction, Linguistic Theories, Cognitive Modeling and Psycholinguistics, Dialogue and Interactive Systems, Discourse and Pragmatics, NLP applications.
+
 ## Do resubmissions still need to bring in a service contributor? {#resubmissions}
 
 Yes. Resubmissions still have to be considered by as many people as first-time submissions, and so they still need to bring in a service contributor, or be subject to lottery.
