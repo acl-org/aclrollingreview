@@ -188,7 +188,7 @@ Do NOT contact the individual editors listed in this page directly. The ARR edit
   <img src="images/people/dongqi_liu.jpg" alt="Dongqi Liu">
   <div>
     <a href="https://dongqi.me/">Dongqi Liu</a><br>
-    University of British Columbia (Workflow Manager)
+    Saarland University (Workflow Manager)
   </div>
 </div>
 
